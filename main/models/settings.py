@@ -58,9 +58,14 @@ class SiteSettings(models.Model):
         help_text="Masalan: © 2026 Lider Avto. Barcha huquqlar himoyalangan."
     )
 
-    # SEO
+    # Brend / SEO
+    logo = models.ImageField(
+        upload_to="settings/logo/",
+        blank=True, null=True,
+        verbose_name="Sayt logotipi"
+    )
     site_title = models.CharField(
-        max_length=100, blank=True, default="Lider Avto",
+        max_length=100, blank=True, default="Fikrla.uz",
         verbose_name="Sayt nomi (SEO title)"
     )
     site_description = models.TextField(

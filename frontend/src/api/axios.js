@@ -15,20 +15,7 @@ api.interceptors.request.use((config) => {
 
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
-    const status = error.response?.status
-    const onAdminPage = window.location.pathname.startsWith('/admin')
-
-    if ((status === 401 || status === 403) && onAdminPage) {
-      localStorage.removeItem('token')
-      localStorage.removeItem('user')
-      if (!window.location.pathname.startsWith('/admin/login')) {
-        window.location.href = '/admin/login'
-      }
-    }
-
-    return Promise.reject(error)
-  },
+  (error) => Promise.reject(error),
 )
 
 export default api

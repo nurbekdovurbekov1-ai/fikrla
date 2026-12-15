@@ -3,8 +3,8 @@ from django.shortcuts import get_object_or_404
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
 from rest_framework.permissions import AllowAny, IsAdminUser
 from rest_framework.response import Response
-from main.models import NewsCategory, Article
-from main.serializers.news import NewsCategorySerializer, ArticleListSerializer, ArticleDetailSerializer
+from main.models import NewsCategory, Article, SiteSettings
+from main.serializers.news import NewsCategorySerializer, ArticleListSerializer, ArticleDetailSerializer, SiteSettingsSerializer
 
 PUBLIC = [api_view(["GET"]), authentication_classes([]), permission_classes([AllowAny])]
 ADMIN = [api_view(["GET"]), permission_classes([IsAdminUser])]
@@ -37,6 +37,11 @@ def _ctx(request):
 @public
 def categories(request):
     return Response(NewsCategorySerializer(NewsCategory.objects.all(), many=True).data)
+
+
+@public
+def site_settings(request):
+    return Response(SiteSettingsSerializer(SiteSettings.get_settings(), context=_ctx(request)).data)
 
 
 @public

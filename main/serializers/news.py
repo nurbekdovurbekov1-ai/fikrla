@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from main.models import NewsCategory, Article
+from main.models import NewsCategory, Article, SiteSettings
 
 
 class NewsCategorySerializer(serializers.ModelSerializer):
@@ -21,3 +21,24 @@ class ArticleListSerializer(serializers.ModelSerializer):
 class ArticleDetailSerializer(ArticleListSerializer):
     class Meta(ArticleListSerializer.Meta):
         fields = ArticleListSerializer.Meta.fields + ["body"]
+
+
+class SiteSettingsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SiteSettings
+        fields = [
+            "logo",
+            "site_title",
+            "site_description",
+            "footer_about",
+            "footer_copyright",
+            "phone_main",
+            "phone_whatsapp",
+            "email",
+            "address",
+            "work_hours",
+            "telegram_url",
+            "instagram_url",
+            "facebook_url",
+            "youtube_url",
+        ]

@@ -18,6 +18,9 @@ class SiteSettingsAdmin(admin.ModelAdmin):
     """Sayt sozlamalari - faqat bitta yozuv"""
 
     fieldsets = (
+        ("Brend", {
+            "fields": ("logo", "site_title")
+        }),
         ("Kontakt ma'lumotlari", {
             "fields": ("phone_main", "phone_whatsapp", "phone_extra", "email", "address", "map_location", "work_hours")
         }),
@@ -28,7 +31,7 @@ class SiteSettingsAdmin(admin.ModelAdmin):
             "fields": ("footer_about", "footer_copyright")
         }),
         ("SEO", {
-            "fields": ("site_title", "site_description", "og_image")
+            "fields": ("site_description", "og_image")
         }),
     )
     readonly_fields = ["updated_at"]

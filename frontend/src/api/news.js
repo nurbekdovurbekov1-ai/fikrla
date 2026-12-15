@@ -5,4 +5,5 @@ export const newsApi = {
   articles: (params = {})   => api.get('/news/articles/', { params }),
   popular: (limit = 6)      => api.get('/news/articles/popular/', { params: { limit } }),
   article: (slug)           => api.get(`/news/articles/${slug}/`),
+  settings: ()              => api.get('/news/settings/'),
 }

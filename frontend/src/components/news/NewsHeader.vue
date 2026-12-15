@@ -7,8 +7,9 @@
       </div>
     </div>
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center gap-4">
-      <RouterLink to="/" class="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-        Fikirla<span class="text-red-600">.uz</span>
+      <RouterLink to="/" class="flex items-center gap-2 text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+        <img v-if="site.logo" :src="site.logo" :alt="site.site_title || 'Fikrla.uz'" class="h-10 w-10 object-contain rounded-sm" />
+        <span>Fikrla<span class="text-red-600">.uz</span></span>
       </RouterLink>
       <form class="ml-auto flex w-full max-w-xs" @submit.prevent="search">
         <input v-model="q" type="search" placeholder="Yangiliklarni qidirish…"
@@ -35,9 +36,11 @@ import { today } from '@/utils/news'
 const router = useRouter()
 const cats = ref([])
 const q = ref('')
+const site = ref({ logo: '', site_title: 'Fikrla.uz' })
 
 onMounted(async () => {
-  try { cats.value = (await newsApi.categories()).data } catch { /* tarmoq xatosi — menyu bo'sh qoladi */ }
+  try { cats.value = (await newsApi.categories()).data } catch { /* tarmoq xatosi - menyu bo'sh qoladi */ }
+  try { site.value = (await newsApi.settings()).data || site.value } catch { /* logo sozlamasi yo'q bo'lishi mumkin */ }
 })
 
 function search() {

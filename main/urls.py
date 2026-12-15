@@ -12,6 +12,7 @@ urlpatterns = [
     path('news/articles/', news.articles, name='news-articles'),
     path('news/articles/popular/', news.popular, name='news-popular'),
     path('news/articles/<slug:slug>/', news.article_detail, name='news-article'),
+    path('news/settings/', news.site_settings, name='news-settings'),
     
     # Admin endpoints
     path('admin/dashboard/', news.admin_dashboard, name='admin-dashboard'),
