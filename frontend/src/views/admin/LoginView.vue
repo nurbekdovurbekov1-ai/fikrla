@@ -28,7 +28,7 @@
           <!-- Phone / Login -->
           <div>
             <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-              Login yoki telefon raqam *
+              Login yoki telefon raqam
             </label>
             <div class="relative">
               <input
