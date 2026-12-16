@@ -102,7 +102,7 @@ def admin_dashboard(request):
     for cat in NewsCategory.objects.all():
         count = Article.objects.filter(category=cat).count()
         if count > 0:
-            category_stats[cat.name] = count
+            category_stats[cat.name] = {"count": count, "slug": cat.slug}
     
     # Articles by date (for chart)
     articles_chart = []
