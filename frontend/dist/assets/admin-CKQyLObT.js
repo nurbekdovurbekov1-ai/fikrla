@@ -1,0 +1,1 @@
+import{n as e}from"./index-DcjpasKa.js";var t={getDashboard:()=>e.get(`/admin/dashboard/`),getArticles:(t={})=>e.get(`/admin/articles/`,{params:t}),getArticle:t=>e.get(`/admin/articles/${t}/`),getCategories:()=>e.get(`/admin/categories/`)};export{t};
